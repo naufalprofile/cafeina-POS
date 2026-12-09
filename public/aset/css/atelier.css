@@ -1,0 +1,601 @@
+:root {
+    --bg-body: #faf7f2;
+    --bg-card: #ffffff;
+    --bg-card-alt: #f5efe6;
+    --bg-dark: #1a120e;
+    --text-dark: #1a120e;
+    --text-muted: #796f66;
+    --accent-warm: #b88350;
+    --border-soft: #e7dfd4;
+    --border-card: #f0eae1;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --shadow-subtle: 0 4px 20px rgba(26, 18, 14, 0.05);
+    --shadow-elevated: 0 12px 35px rgba(26, 18, 14, 0.09);
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.font-serif {
+    font-family: var(--font-serif);
+}
+.tracking-editorial {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.tracking-subtle {
+    letter-spacing: 0.06em;
+}
+
+/* Navigasi Desktop - Sejajar, Tidak Bertumpuk */
+.nav-link-atelier {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.4rem 0.6rem;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+    display: inline-block;
+}
+.nav-link-atelier:hover,
+.nav-link-atelier.active {
+    color: var(--text-dark);
+}
+
+/* Buttons */
+.btn-luxury-dark {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    border: 1px solid var(--bg-dark);
+    padding: 0.65rem 1.4rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+.btn-luxury-dark:hover {
+    background-color: #2e2019;
+    color: #ffffff;
+    border-color: #2e2019;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(26, 18, 14, 0.15);
+}
+
+.btn-luxury-outline {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--border-soft);
+    padding: 0.65rem 1.4rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+.btn-luxury-outline:hover {
+    border-color: var(--bg-dark);
+    background-color: #ffffff;
+    color: var(--bg-dark);
+}
+
+.btn-luxury-sm {
+    padding: 0.42rem 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+/* Tombol Hamburger Mobile */
+.btn-hamburger-atelier {
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    color: var(--text-dark);
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+.btn-hamburger-atelier:hover {
+    border-color: var(--text-dark);
+    background-color: #faf7f2;
+}
+
+/* Nav Pills / Filter Kategori */
+.nav-pill-filter {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.nav-pill-filter:hover {
+    color: var(--text-dark);
+    background-color: rgba(26, 18, 14, 0.05);
+}
+.nav-pill-filter.active {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(26, 18, 14, 0.15);
+}
+
+/* Kartu & Permukaan */
+.card-atelier {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 4px;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    overflow: hidden;
+}
+.card-atelier:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+    border-color: var(--border-soft);
+}
+
+.card-image-wrap {
+    overflow: hidden;
+    position: relative;
+    background-color: var(--bg-card-alt);
+}
+.card-image-wrap img {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    object-fit: cover;
+    width: 100%;
+}
+.card-atelier:hover .card-image-wrap img {
+    transform: scale(1.05);
+}
+
+/* Lencana */
+.badge-editorial {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.32rem 0.65rem;
+    border-radius: 2px;
+    display: inline-block;
+}
+.badge-dark-pill {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+}
+.badge-soft-pill {
+    background-color: rgba(245, 239, 230, 0.9);
+    color: var(--text-dark);
+    border: 1px solid var(--border-soft);
+}
+
+.border-soft {
+    border-color: var(--border-soft) !important;
+}
+.bg-card-alt {
+    background-color: var(--bg-card-alt);
+}
+
+/* Titik denyut status stok */
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #28a745;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+    animation: pulse-ring 1.8s infinite;
+}
+@keyframes pulse-ring {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(40, 167, 69, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+/* Offcanvas Menu Mobile */
+.offcanvas-mobile-menu {
+    background-color: #faf7f2;
+    border-left: 1px solid var(--border-soft);
+    width: 320px !important;
+    max-width: 85vw;
+}
+.offcanvas-mobile-menu .nav-link-mobile {
+    color: var(--text-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+.offcanvas-mobile-menu .nav-link-mobile:hover {
+    color: var(--accent-warm);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+    background: #d4c9ba;
+    border-radius: 3px;
+}
+
+/* ==========================================================================
+   Autentikasi & Formulir Atelier (Ramping, Ringkas, Coklat Hangat)
+   ========================================================================== */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: radial-gradient(circle at 50% 15%, rgba(245, 239, 230, 0.9) 0%, rgba(250, 247, 242, 1) 100%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 390px;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(26, 18, 14, 0.06);
+    padding: 1.5rem 1.75rem;
+    transition: box-shadow 0.25s ease;
+}
+
+.auth-card:hover {
+    box-shadow: 0 16px 38px rgba(26, 18, 14, 0.09);
+}
+
+.form-label-atelier {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.form-control-atelier {
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    color: var(--text-dark);
+    font-size: 0.84rem;
+    padding: 0.48rem 0.8rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control-atelier:focus {
+    background-color: #ffffff;
+    border-color: var(--accent-warm);
+    box-shadow: 0 0 0 3px rgba(184, 131, 80, 0.14);
+    color: var(--text-dark);
+    outline: none;
+}
+
+.form-control-atelier.is-invalid {
+    border-color: #dc3545;
+}
+
+.form-control-atelier.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+.input-group-atelier {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group-atelier .form-control-atelier {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    flex: 1 1 auto;
+}
+
+.btn-atelier-eye {
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-left: none;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    color: var(--text-muted);
+    padding: 0 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-atelier-eye:hover,
+.btn-atelier-eye:focus {
+    color: var(--text-dark);
+    background-color: #faf7f2;
+}
+
+.btn-atelier-submit {
+    width: 100%;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--bg-dark);
+    color: #ffffff;
+    padding: 0.58rem 1rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-atelier-submit:hover {
+    background-color: #2e2019;
+    border-color: #2e2019;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(26, 18, 14, 0.16);
+}
+
+.link-atelier {
+    color: var(--accent-warm);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.link-atelier:hover {
+    color: var(--bg-dark);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Dasbor Panel Admin & Terminal Kasir (Gaya Ramping & Modern)
+   ========================================================================== */
+.dasbor-shell {
+    min-height: 100vh;
+    display: flex;
+    background-color: var(--bg-body);
+}
+
+.dasbor-sidebar {
+    width: 252px;
+    flex-shrink: 0;
+    background-color: var(--bg-dark);
+    color: #f5efe6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1015;
+}
+
+.dasbor-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 6px;
+    color: rgba(245, 239, 230, 0.72);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.dasbor-sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.dasbor-sidebar-link.active {
+    background-color: var(--accent-warm);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(184, 131, 80, 0.25);
+}
+
+.dasbor-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.dasbor-topbar {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+}
+
+.pos-product-card {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 0.85rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pos-product-card:hover:not(:disabled) {
+    border-color: var(--accent-warm);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 18, 14, 0.07);
+}
+
+.pos-product-card:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: #faf7f2;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+    .struk-cetak {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ==========================================================================
+   Toast Gelap Minimalis (Pojok Kanan Atas, Ikon Hijau/Merah, Reduce & Clean)
+   ========================================================================== */
+#wadahToastAtelier {
+    max-width: 345px;
+    width: calc(100% - 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast-dark {
+    width: 100% !important;
+    background-color: #1f1d1b !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+    color: #f3f4f6;
+    animation: toastMasukHalus 0.24s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+}
+
+.toast-dark-isi {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+}
+
+.toast-dark-ikon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background-color: #2c2926;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+}
+
+.toast-dark-sukses .toast-dark-ikon {
+    color: #22c55e;
+}
+
+.toast-dark-error .toast-dark-ikon {
+    color: #ef4444;
+}
+
+.toast-dark-peringatan .toast-dark-ikon {
+    color: #f59e0b;
+}
+
+.toast-dark-teks {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.42;
+    color: #e5e7eb;
+    padding-top: 1px;
+}
+
+.toast-dark-tutup {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.toast-dark-tutup:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes toastMasukHalus {
+    0% {
+        opacity: 0;
+        transform: translate3d(14px, -6px, 0) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
